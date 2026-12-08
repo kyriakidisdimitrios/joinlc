@@ -20,9 +20,33 @@
       height: 100%;
       border: 0;
     }
+    .lc-fallback {
+      padding: 16px;
+      text-align: center;
+      color: #cbd5e1;
+      font-family: system-ui, sans-serif;
+    }
+    .lc-fallback a { color: #60a5fa; }
   </style>
+  <noscript><style>html,body{height:auto;min-height:100%;overflow:auto;}iframe{height:85vh;}</style></noscript>
 </head>
 <body>
-  <iframe title="Legend Clan" src="https://www.legendmod.ml/Lc/Lc.html" allow="fullscreen"></iframe>
+  <iframe id="lc-frame" title="Legend Clan" src="https://www.legendmod.ml/Lc/Lc.html" allow="fullscreen"></iframe>
+  <noscript>
+    <p class="lc-fallback">JavaScript is off or the embedded frame did not load. <a href="https://www.legendmod.ml/Lc/Lc.html">Open Legend Clan directly</a>.</p>
+  </noscript>
+  <script>
+    (function () {
+      var frame = document.getElementById('lc-frame');
+      if (!frame) return;
+      var base = new URL('https://www.legendmod.ml/Lc/Lc.html');
+      var cur = new URLSearchParams(window.location.search);
+      var lang = cur.get('lang');
+      if (lang && /^[a-z]{2}$/i.test(lang)) base.searchParams.set('lang', lang.toLowerCase());
+      var hash = window.location.hash || '';
+      if (/^#[A-Za-z0-9_-]{1,64}$/.test(hash)) base.hash = hash;
+      if (base.href !== frame.src) frame.src = base.href;
+    })();
+  </script>
 </body>
 </html>
